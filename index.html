@@ -2,547 +2,842 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Clip X — FC Mobile 26 Ultimate Guides & Strategy Portal</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<style>
-  :root{
-    --bg:#0b0e14;
-    --card:#141923;
-    --card-hi:#1a2130;
-    --accent:#00ff88;
-    --accent-dim:#00ff8833;
-    --gold:#ffb020;
-    --text:#eef1f6;
-    --text-dim:#9aa4b8;
-    --border:#232b3a;
-  }
-  *{margin:0;padding:0;box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    background:var(--bg);
-    color:var(--text);
-    font-family:'Inter',sans-serif;
-    line-height:1.5;
-    overflow-x:hidden;
-  }
-  h1,h2,h3,.display{font-family:'Poppins',sans-serif;}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Downgames - Red & Black Theme</title>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Font (Plus Jakarta Sans) -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
 
-  body::before{
-    content:"";
-    position:fixed;
-    inset:0;
-    background:
-      radial-gradient(ellipse 900px 500px at 15% -5%, #00ff8814, transparent 60%),
-      radial-gradient(ellipse 700px 500px at 100% 10%, #ffb02010, transparent 60%);
-    pointer-events:none;
-    z-index:0;
-  }
+        body {
+            background-color: #050505;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #ffffff;
+        }
 
-  a{color:inherit;text-decoration:none;}
-  img{display:block;max-width:100%;}
-  .wrap{max-width:1200px;margin:0 auto;padding:0 24px;}
+        /* Mobile Container Frame Simulation */
+        .app-container {
+            width: 100%;
+            max-width: 430px;
+            height: 100vh;
+            max-height: 932px;
+            background-color: #121212;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(239, 68, 68, 0.25);
+            border: 1px solid #222222;
+        }
 
-  /* ---------- Header ---------- */
-  header{
-    position:sticky;top:0;z-index:100;
-    background:rgba(11,14,20,0.85);
-    backdrop-filter:blur(14px) saturate(140%);
-    -webkit-backdrop-filter:blur(14px) saturate(140%);
-    border-bottom:1px solid var(--border);
-  }
-  .nav{
-    display:flex;align-items:center;justify-content:space-between;
-    padding:16px 24px;max-width:1200px;margin:0 auto;
-  }
-  .logo{
-    display:flex;align-items:center;gap:10px;
-    font-family:'Poppins',sans-serif;font-weight:800;font-size:22px;letter-spacing:0.5px;
-  }
-  .logo .mark{
-    width:36px;height:36px;border-radius:10px;
-    background:linear-gradient(135deg,var(--accent),#00b368);
-    display:flex;align-items:center;justify-content:center;
-    color:#04150c;font-size:16px;
-    box-shadow:0 0 22px var(--accent-dim);
-  }
-  .logo .x{color:var(--accent);text-shadow:0 0 18px var(--accent-dim);}
-  nav.links{display:flex;gap:34px;align-items:center;}
-  nav.links a{
-    font-size:14.5px;font-weight:500;color:var(--text-dim);
-    position:relative;padding:6px 0;transition:color .25s ease;
-  }
-  nav.links a::after{
-    content:"";position:absolute;left:0;bottom:-2px;width:0;height:2px;
-    background:var(--accent);transition:width .25s ease;
-  }
-  nav.links a:hover{color:var(--text);}
-  nav.links a:hover::after{width:100%;}
-  .cta-outline{
-    border:1.5px solid var(--accent);color:var(--accent);
-    padding:10px 22px;border-radius:8px;font-weight:600;font-size:14px;
-    transition:all .25s ease; white-space:nowrap;
-  }
-  .cta-outline:hover{background:var(--accent);color:#04150c;box-shadow:0 0 24px var(--accent-dim);}
-  .burger{display:none;background:none;border:none;color:var(--text);font-size:22px;cursor:pointer;}
+        /* Top Bar Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            background-color: #121212;
+            flex-shrink: 0;
+            z-index: 10;
+            border-bottom: 1px solid #1f1f1f;
+        }
 
-  /* ---------- Hero ---------- */
-  .hero{
-    position:relative;z-index:1;
-    padding:100px 24px 70px;
-    text-align:center;
-    max-width:900px;margin:0 auto;
-  }
-  .eyebrow{
-    display:inline-flex;align-items:center;gap:8px;
-    padding:7px 16px;border-radius:999px;
-    background:var(--card);border:1px solid var(--border);
-    font-size:13px;color:var(--accent);font-weight:600;
-    margin-bottom:26px;letter-spacing:0.3px;
-  }
-  .hero h1{
-    font-size:clamp(32px,5.4vw,58px);
-    font-weight:800;line-height:1.08;letter-spacing:-1px;
-    margin-bottom:22px;
-  }
-  .hero h1 .glow{
-    background:linear-gradient(90deg,var(--accent),#5fffc0);
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-  }
-  .hero p{
-    font-size:17px;color:var(--text-dim);max-width:620px;margin:0 auto 36px;
-  }
-  .btn-primary{
-    display:inline-flex;align-items:center;gap:10px;
-    background:var(--accent);color:#04150c;
-    padding:15px 32px;border-radius:10px;
-    font-weight:700;font-size:15.5px;
-    box-shadow:0 0 0px var(--accent-dim);
-    transition:all .3s ease;
-  }
-  .btn-primary:hover{
-    box-shadow:0 0 34px var(--accent-dim), 0 0 8px var(--accent);
-    transform:translateY(-2px);
-  }
+        .icon-btn {
+            background: #1e1e1e;
+            border: 1px solid #2e2e2e;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: #ffffff;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+            transition: all 0.2s;
+        }
 
-  /* ---------- Banner ---------- */
-  .banner{
-    max-width:1200px;margin:0 auto 60px;padding:0 24px;
-    position:relative;z-index:1;
-  }
-  .banner-box{
-    border:1px dashed var(--border);
-    border-radius:14px;
-    background:var(--card);
-    padding:26px;
-    display:flex;align-items:center;justify-content:center;
-    color:var(--text-dim);font-size:13px;letter-spacing:1px;
-    text-transform:uppercase;font-weight:600;
-    min-height:90px;
-  }
+        .icon-btn:active {
+            background-color: #dc2626;
+            color: #ffffff;
+        }
 
-  /* ---------- Section heading ---------- */
-  .section{position:relative;z-index:1;padding:20px 24px 80px;max-width:1200px;margin:0 auto;}
-  .section-head{
-    display:flex;align-items:flex-end;justify-content:space-between;
-    margin-bottom:34px;flex-wrap:wrap;gap:14px;
-  }
-  .section-head h2{
-    font-size:clamp(24px,3vw,32px);font-weight:700;letter-spacing:-0.5px;
-  }
-  .section-head span{color:var(--accent);}
-  .section-head p{color:var(--text-dim);font-size:14.5px;max-width:360px;}
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            color: #ef4444;
+            letter-spacing: -0.5px;
+            text-transform: uppercase;
+        }
 
-  /* ---------- Cards ---------- */
-  .grid{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:26px;
-  }
-  .card{
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:16px;
-    overflow:hidden;
-    display:flex;flex-direction:column;
-    transition:transform .35s cubic-bezier(.2,.8,.2,1), border-color .35s ease, box-shadow .35s ease;
-    scroll-margin-top:100px;
-  }
-  .card:hover{
-    transform:translateY(-8px);
-    border-color:var(--accent);
-    box-shadow:0 18px 40px -14px #000a, 0 0 0 1px var(--accent-dim), 0 0 30px -6px var(--accent-dim);
-  }
-  .card-media{position:relative;aspect-ratio:16/10;overflow:hidden;background:#000;}
-  .card-media img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
-  .card:hover .card-media img{transform:scale(1.06);}
-  .tag{
-    position:absolute;top:12px;left:12px;
-    background:rgba(11,14,20,0.82);
-    border:1px solid var(--accent-dim);
-    color:var(--accent);
-    font-size:11.5px;font-weight:700;letter-spacing:0.4px;
-    padding:6px 12px;border-radius:999px;
-    backdrop-filter:blur(6px);
-  }
-  .card-body{padding:20px 20px 22px;display:flex;flex-direction:column;gap:10px;flex:1;}
-  .card-body h3{font-size:17px;font-weight:600;line-height:1.3;}
-  .card-body p{font-size:13.5px;color:var(--text-dim);flex:1;}
-  .card-link{
-    display:inline-flex;align-items:center;gap:8px;
-    font-size:13.5px;font-weight:600;color:var(--accent);
-    margin-top:6px;
-  }
-  .card-link i{transition:transform .25s ease;font-size:12px;}
-  .card:hover .card-link i{transform:translateX(4px);}
+        .logo span {
+            color: #ffffff;
+        }
 
-  /* ---------- Community box ---------- */
-  .community{
-    position:relative;z-index:1;
-    max-width:1200px;margin:0 auto 90px;padding:0 24px;
-  }
-  .community-box{
-    border-radius:20px;
-    padding:56px 40px;
-    text-align:center;
-    background:
-      radial-gradient(ellipse at top left, #00ff8818, transparent 55%),
-      linear-gradient(180deg,var(--card),var(--card-hi));
-    border:1px solid var(--border);
-    position:relative;overflow:hidden;
-  }
-  .community-box::after{
-    content:"";position:absolute;inset:0;
-    border-radius:20px;
-    box-shadow:inset 0 0 0 1px #ffffff08;
-    pointer-events:none;
-  }
-  .community-box h2{font-size:clamp(22px,3vw,30px);font-weight:700;margin-bottom:12px;}
-  .community-box p{color:var(--text-dim);font-size:15px;max-width:480px;margin:0 auto 28px;}
+        /* Main Content View (Scrollable) */
+        .main-scroll-view {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            scroll-behavior: smooth;
+        }
 
-  /* ---------- Contact Section ---------- */
-  .contact-section {
-    position:relative;z-index:1;
-    max-width:1200px;margin:0 auto 80px;padding:0 24px;
-    scroll-margin-top:100px;
-  }
-  .contact-box {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 40px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 40px;
-  }
-  .contact-form {
-    display: flex; flex-direction: column; gap: 16px;
-  }
-  .form-group input, .form-group textarea {
-    width: 100%;
-    padding: 14px 18px;
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    color: var(--text);
-    font-family: inherit;
-    font-size: 14px;
-    outline: none;
-    transition: border-color 0.25s ease;
-  }
-  .form-group input:focus, .form-group textarea:focus {
-    border-color: var(--accent);
-  }
+        .main-scroll-view::-webkit-scrollbar {
+            display: none;
+        }
 
-  /* ---------- Footer ---------- */
-  footer{
-    position:relative;z-index:1;
-    border-top:1px solid var(--border);
-    padding:44px 24px 30px;
-  }
-  .footer-inner{
-    max-width:1200px;margin:0 auto;
-    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;
-  }
-  .footer-links{display:flex;gap:26px;flex-wrap:wrap;}
-  .footer-links a{font-size:13.5px;color:var(--text-dim);transition:color .2s ease;}
-  .footer-links a:hover{color:var(--accent);}
-  .copyright{font-size:13px;color:#5c6579;}
+        /* Hero Banner */
+        .hero-banner {
+            background: linear-gradient(135deg, #1f1f1f 0%, #171717 60%, #3f0e0e 100%);
+            border: 1px solid #2f1515;
+            border-radius: 28px;
+            padding: 24px;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 24px;
+            box-shadow: 0 8px 24px rgba(220, 38, 38, 0.15);
+            display: flex;
+            justify-content: space-between;
+            min-height: 180px;
+        }
 
-  @media (max-width:900px){
-    .grid{grid-template-columns:repeat(2,1fr);}
-    .contact-box{grid-template-columns:1fr;}
-  }
-  @media (max-width:720px){
-    nav.links{
-      position:fixed;top:68px;left:0;right:0;
-      background:#0b0e14;border-bottom:1px solid var(--border);
-      flex-direction:column;align-items:flex-start;padding:20px 24px;gap:18px;
-      transform:translateY(-130%);opacity:0;transition:all .3s ease;
-    }
-    nav.links.open{transform:translateY(0);opacity:1;}
-    .burger{display:block;}
-    .cta-outline{display:none;}
-    .grid{grid-template-columns:1fr;}
-    .hero{padding-top:70px;}
-    .footer-inner{flex-direction:column;align-items:flex-start;}
-  }
-  @media (prefers-reduced-motion: reduce){
-    *{transition:none !important; scroll-behavior:auto !important;}
-  }
-  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
-</style>
+        .hero-text {
+            z-index: 2;
+            max-width: 60%;
+        }
+
+        .hero-text h1 {
+            font-size: 28px;
+            line-height: 1.15;
+            color: #ffffff;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .hero-text h1 span {
+            color: #ef4444;
+        }
+
+        .play-btn {
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            box-shadow: 0 8px 16px rgba(220, 38, 38, 0.4);
+            text-decoration: none;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .play-btn:hover {
+            background-color: #b91c1c;
+        }
+
+        .dots {
+            display: flex;
+            gap: 6px;
+            margin-top: 20px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #333333;
+        }
+
+        .dot.active {
+            width: 24px;
+            border-radius: 4px;
+            background-color: #ef4444;
+        }
+
+        .hero-artwork {
+            position: absolute;
+            right: -10px;
+            bottom: -10px;
+            width: 160px;
+            height: 100%;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-artwork img {
+            width: 130px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 24px;
+            box-shadow: -10px 10px 25px rgba(220, 38, 38, 0.3);
+            border: 2px solid #3f0e0e;
+        }
+
+        /* Categories Bar */
+        .categories {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 24px;
+        }
+
+        .category-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .category-icon {
+            width: 58px;
+            height: 58px;
+            background: #1e1e1e;
+            border: 1px solid #2a2a2a;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ef4444;
+            font-size: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .category-item:hover .category-icon {
+            transform: translateY(-2px);
+            border-color: #ef4444;
+            color: #ffffff;
+            background: #dc2626;
+        }
+
+        .category-item span {
+            font-size: 12px;
+            font-weight: 600;
+            color: #a3a3a3;
+        }
+
+        /* Top Games Section Header */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .section-header h2 {
+            font-size: 20px;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .see-all {
+            color: #ef4444;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        /* Games List Container */
+        .games-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .game-card {
+            background: #181818;
+            border: 1px solid #262626;
+            border-radius: 20px;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .game-card:hover {
+            border-color: #791313;
+        }
+
+        .game-card:active {
+            transform: scale(0.98);
+        }
+
+        .game-info {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .game-thumb-container {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            overflow: hidden;
+            background-color: #262626;
+            border: 1px solid #333333;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            flex-shrink: 0;
+        }
+
+        .game-thumb {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .game-details h3 {
+            font-size: 15px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 6px;
+        }
+
+        .tag {
+            background: #2b1212;
+            border: 1px solid #451a1a;
+            color: #ef4444;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 8px;
+            display: inline-block;
+        }
+
+        .game-rating {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .game-rating i {
+            color: #ef4444;
+        }
+
+        /* Game Detail Page Overlay */
+        #detail-view {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #121212;
+            z-index: 100;
+            padding: 20px;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+
+        .detail-nav {
+            display: flex;
+            justify-content: flex-start;
+            margin-bottom: 16px;
+        }
+
+        .game-header-detail {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .detail-thumb-container {
+            width: 80px;
+            height: 80px;
+            border-radius: 22px;
+            overflow: hidden;
+            background-color: #262626;
+            border: 1px solid #3f0e0e;
+            box-shadow: 0 6px 16px rgba(220, 38, 38, 0.2);
+            flex-shrink: 0;
+        }
+
+        .detail-thumb {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .detail-title h2 {
+            font-size: 20px;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .detail-title p {
+            font-size: 12px;
+            color: #a3a3a3;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin: 2px 0 4px 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: #1a1a1a;
+            border: 1px solid #282828;
+            border-radius: 16px;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .stat-card label {
+            font-size: 11px;
+            color: #888888;
+            font-weight: 500;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .stat-card span {
+            font-size: 14px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .download-btn {
+            background: #dc2626;
+            color: white;
+            text-decoration: none;
+            text-align: center;
+            padding: 16px;
+            border-radius: 16px;
+            font-weight: 800;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            box-shadow: 0 8px 20px rgba(220, 38, 38, 0.4);
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .download-btn:hover {
+            background-color: #b91c1c;
+        }
+
+        .fav-btn {
+            background: transparent;
+            border: 1.5px solid #2a2a2a;
+            color: #ffffff;
+            padding: 14px;
+            border-radius: 16px;
+            font-weight: 700;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 24px;
+            cursor: pointer;
+        }
+
+        .detail-section {
+            margin-bottom: 20px;
+        }
+
+        .detail-section h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 12px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            font-size: 13px;
+            border-bottom: 1px solid #1a1a1a;
+        }
+
+        .info-row .label {
+            color: #888888;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .info-row .value {
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .about-text {
+            font-size: 13px;
+            color: #a3a3a3;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        /* Fixed Bottom Navigation Bar */
+        .bottom-nav {
+            position: relative;
+            width: 100%;
+            height: 65px;
+            background: #181818;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            border-top: 1px solid #262626;
+            flex-shrink: 0;
+            z-index: 10;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            color: #737373;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .nav-item.active {
+            color: #ef4444;
+        }
+
+        .nav-item i {
+            font-size: 20px;
+        }
+    </style>
 </head>
 <body>
 
-<header>
-  <div class="nav">
-    <a href="#top" class="logo"><span class="mark"><i class="fa-solid fa-gamepad"></i></span>Clip<span class="x">X</span></a>
-    <nav class="links" id="navLinks">
-      <a href="#top">Home</a>
-      <a href="#guides">Guides</a>
-      <a href="#guide-3">Players</a>
-      <a href="#guide-10">Events</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <div style="display:flex;align-items:center;gap:14px;">
-      <a href="#guides" class="cta-outline">Explore Guides</a>
-      <button class="burger" id="burgerBtn" aria-label="Toggle menu"><i class="fa-solid fa-bars"></i></button>
+    <div class="app-container">
+        <!-- Header -->
+        <header>
+            <button class="icon-btn" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+            <div class="logo">Down<span>games</span></div>
+            <button class="icon-btn" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </header>
+
+        <!-- Main Scrollable View -->
+        <div class="main-scroll-view" id="home-view">
+            <!-- Hero Banner -->
+            <div class="hero-banner">
+                <div class="hero-text">
+                    <h1>Play.<br><span>Win.</span><br>Enjoy.</h1>
+                    <a href="#games-list" class="play-btn">Play Now <i class="fa-solid fa-arrow-right"></i></a>
+                    <div class="dots">
+                        <div class="dot active"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                    </div>
+                </div>
+                <div class="hero-artwork">
+                    <img id="hero-img-el" src="" alt="Hero Character">
+                </div>
+            </div>
+
+            <!-- Categories Bar -->
+            <div class="categories">
+                <div class="category-item">
+                    <div class="category-icon"><i class="fa-solid fa-crosshairs"></i></div>
+                    <span>Shooter</span>
+                </div>
+                <div class="category-item">
+                    <div class="category-icon"><i class="fa-solid fa-arrows-up-down-left-right"></i></div>
+                    <span>Action</span>
+                </div>
+                <div class="category-item">
+                    <div class="category-icon"><i class="fa-solid fa-ghost"></i></div>
+                    <span>RPG</span>
+                </div>
+                <div class="category-item">
+                    <div class="category-icon"><i class="fa-solid fa-flag-checkered"></i></div>
+                    <span>Racing</span>
+                </div>
+                <div class="category-item">
+                    <div class="category-icon"><i class="fa-solid fa-compass"></i></div>
+                    <span>Adventure</span>
+                </div>
+            </div>
+
+            <!-- Top Games Title -->
+            <div class="section-header" id="games-list">
+                <h2>Top Games</h2>
+                <a href="#" class="see-all">See all</a>
+            </div>
+
+            <!-- Container for the 7 requested games only -->
+            <div class="games-list" id="games-container"></div>
+        </div>
+
+        <!-- Detail Screen Page Overlay -->
+        <div id="detail-view">
+            <div class="detail-nav">
+                <button class="icon-btn" onclick="closeDetail()" aria-label="Go Back"><i class="fa-solid fa-arrow-left"></i></button>
+            </div>
+
+            <div class="game-header-detail">
+                <div class="detail-thumb-container">
+                    <img id="d-thumb" class="detail-thumb" src="" alt="Game Icon Detail">
+                </div>
+                <div class="detail-title">
+                    <h2 id="d-title">Game Title</h2>
+                    <p id="d-publisher">PUBLISHER</p>
+                    <div class="game-rating">
+                        <i class="fa-solid fa-star"></i>
+                        <span id="d-rating">4.5</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <label>Size</label>
+                    <span id="d-size">900 MB</span>
+                </div>
+                <div class="stat-card">
+                    <label>Downloads</label>
+                    <span id="d-downloads">800K+</span>
+                </div>
+                <div class="stat-card">
+                    <label>Age</label>
+                    <span id="d-age">3+</span>
+                </div>
+            </div>
+
+            <!-- Target Link Download Button -->
+            <a id="d-download-link" href="https://appsave.store/cl/i/1o468e" class="download-btn" target="_blank" rel="noopener noreferrer">
+                <i class="fa-solid fa-download"></i> <span id="d-btn-text">Download</span>
+            </a>
+
+            <button class="fav-btn">
+                <i class="fa-regular fa-heart"></i> Add to Favorites
+            </button>
+
+            <div class="detail-section">
+                <h3>Details</h3>
+                <div class="info-row">
+                    <span class="label"><i class="fa-solid fa-chart-simple"></i> Online Only</span>
+                    <span class="value">Yes</span>
+                </div>
+                <div class="info-row">
+                    <span class="label"><i class="fa-regular fa-square-plus"></i> Platforms</span>
+                    <span class="value">Android, iOS</span>
+                </div>
+                <div class="info-row">
+                    <span class="label"><i class="fa-regular fa-calendar"></i> Release Date</span>
+                    <span class="value">10 Jun, 2026</span>
+                </div>
+            </div>
+
+            <div class="detail-section">
+                <h3>About</h3>
+                <p class="about-text" id="d-about">Game description...</p>
+                <span class="tag" id="d-tag">Adventure</span>
+            </div>
+        </div>
+
+        <!-- Fixed Bottom Navigation Bar -->
+        <nav class="bottom-nav">
+            <a href="#" class="nav-item active" onclick="closeDetail(); return false;">
+                <i class="fa-solid fa-house"></i>
+                <span>Home</span>
+            </a>
+            <a href="#" class="nav-item" onclick="return false;">
+                <i class="fa-solid fa-gamepad"></i>
+                <span>Games</span>
+            </a>
+        </nav>
     </div>
-  </div>
-</header>
 
-<section class="hero" id="top">
-  <div class="eyebrow"><i class="fa-solid fa-bolt"></i> FC Mobile 26 Strategy Hub</div>
-  <h1>FC Mobile 26 Ultimate <span class="glow">Guides &amp; Strategy</span> Portal</h1>
-  <p>Stay updated with the latest FC Mobile 26 events, player statistics, draft tips, and squad building strategies — all in one place.</p>
-  <a href="#guides" class="btn-primary">Browse All Guides <i class="fa-solid fa-arrow-right"></i></a>
-</section>
+    <script>
+        const TARGET_DOWNLOAD_URL = "https://appsave.store/cl/i/1o468e";
 
-<div class="banner">
-  <div class="banner-box">Advertisement Space — 1200×120</div>
-</div>
+        // Backup Red SVG Icon Generator
+        function getBackupSvg(title, bg, iconEmoji) {
+            return `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><rect width='120' height='120' rx='28' fill='${encodeURIComponent(bg)}'/><text x='60' y='60' font-family='sans-serif' font-size='42' text-anchor='middle'>${encodeURIComponent(iconEmoji)}</text><text x='60' y='102' font-family='sans-serif' font-size='9' font-weight='bold' fill='%23ffffff' text-anchor='middle'>${encodeURIComponent(title)}</text></svg>`;
+        }
 
-<section class="section" id="guides">
-  <div class="section-head">
-    <div>
-      <h2>Featured <span>Guides</span></h2>
-    </div>
-    <p>Ten hand-picked breakdowns covering drafts, club stars, and flashback events.</p>
-  </div>
+        // Strictly the 7 games requested with Red & Black styled fallbacks
+        const gamesData = [
+            {
+                title: "Meccha Chameleon",
+                publisher: "LEMORION",
+                rating: "4.5",
+                size: "900 MB",
+                downloads: "800K+",
+                age: "3+",
+                tag: "Adventure",
+                about: "A viral multiplayer hide-and-seek game. Paint your white body to blend into the environment and outsmart the Seekers, or hunt down hidden players as time runs out.",
+                img: "https://i.postimg.cc/4d1zn06N/mecha-chameleon-32kb.jpg",
+                fallback: getBackupSvg("CHAMELEON", "#991b1b", "🦎")
+            },
+            {
+                title: "Minecraft",
+                publisher: "MOJANG",
+                rating: "4.9",
+                size: "650 MB",
+                downloads: "10M+",
+                age: "7+",
+                tag: "Adventure",
+                about: "Explore infinite worlds and build everything from the simplest of homes to the grandest of castles in this legendary sandbox game.",
+                img: "https://i.postimg.cc/xT8KTtqp/minecraft-32kb-(1).jpg",
+                fallback: getBackupSvg("MINECRAFT", "#7f1d1d", "🧊")
+            },
+            {
+                title: "Watch Dogs 2",
+                publisher: "UBISOFT",
+                rating: "4.6",
+                size: "2.5 GB",
+                downloads: "5M+",
+                age: "18+",
+                tag: "Action",
+                about: "Play as Marcus Holloway, a brilliant young hacker living in the birthplace of the tech revolution, the San Francisco Bay Area.",
+                img: "https://i.postimg.cc/0NRmnvZ2/watchdogs2-32kb.jpg",
+                fallback: getBackupSvg("WATCHDOGS 2", "#18181b", "💀")
+            },
+            {
+                title: "Free Fire 2022",
+                publisher: "GARENA",
+                rating: "4.6",
+                size: "700 MB",
+                downloads: "50M+",
+                age: "12+",
+                tag: "Action",
+                about: "Free Fire is the ultimate survival shooter game available on mobile. Each 10-minute game places you on a remote island.",
+                img: "https://i.postimg.cc/3RLdsQXz/image-30kb-(1).jpg",
+                fallback: getBackupSvg("FREE FIRE 22", "#dc2626", "🔥")
+            },
+            {
+                title: "Free Fire 2018",
+                publisher: "GARENA",
+                rating: "4.6",
+                size: "600 MB",
+                downloads: "100M+",
+                age: "12+",
+                tag: "Action",
+                about: "Classic version of the famous Battle Royale game. Search for weapons, stay in the play zone, loot your enemies and become the last man standing.",
+                img: "https://i.postimg.cc/3RLdsQXz/image-30kb-(1).jpg",
+                fallback: getBackupSvg("FREE FIRE 18", "#b91c1c", "🎯")
+            },
+            {
+                title: "Naruto STORM 4",
+                publisher: "BANDAI NAMCO",
+                rating: "4.8",
+                size: "1.8 GB",
+                downloads: "3M+",
+                age: "12+",
+                tag: "Action",
+                about: "Take advantage of the totally revamped battle system and prepare to dive into the most epic anime fights of ultimate ninja storm series!",
+                img: "https://i.postimg.cc/9QvSBDvW/naruto-32kb-(1).jpg",
+                fallback: getBackupSvg("NARUTO 4", "#991b1b", "⚡")
+            },
+            {
+                title: "GTA 5 MOBILE",
+                publisher: "ROCKSTAR GAMES",
+                rating: "4.9",
+                size: "3.2 GB",
+                downloads: "20M+",
+                age: "18+",
+                tag: "Action",
+                about: "High-octane open world action across Los Santos and Blaine County, featuring epic heists and complete sandbox freedom.",
+                img: "https://i.postimg.cc/T17N51V3/orange-logo-under-60KB-(1).jpg",
+                fallback: getBackupSvg("GTA V", "#450a0a", "🚗")
+            }
+        ];
 
-  <div class="grid">
+        function renderGames() {
+            const container = document.getElementById('games-container');
+            container.innerHTML = '';
 
-    <!-- Card 1 -->
-    <article class="card" id="guide-1">
-      <div class="card-media">
-        <span class="tag">Draft Event</span>
-        <img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=600&q=80" alt="FC Mobile 26 Draft Event">
-      </div>
-      <div class="card-body">
-        <h3>FC Mobile 26 Draft Masterclass &amp; Pick Strategy</h3>
-        <p>Learn how to pick high chemistry players, maximize team OVR, and secure top rewards in the latest Draft Mode challenge.</p>
-        <a href="#guide-1" class="card-link">Read Full Guide <i class="fa-solid fa-chevron-right"></i></a>
-      </div>
-    </article>
+            // Set Banner Image
+            const heroEl = document.getElementById('hero-img-el');
+            heroEl.src = gamesData[0].img;
+            heroEl.onerror = function() { this.src = gamesData[0].fallback; };
 
-    <!-- Card 2 -->
-    <article class="card" id="guide-2">
-      <div class="card-media">
-        <span class="tag">Economy</span>
-        <img src="https://images.unsplash.com/photo-1518091043644-c1d4457512c6?auto=format&fit=crop&w=600&q=80" alt="Market Investing">
-      </div>
-      <div class="card-body">
-        <h3>Market Trading: How to Make Millions of Coins Fast</h3>
-        <p>Discover high-margin market investment tricks, crash timing, and rank-up card flipping strategies for maximum profit.</p>
-        <a href="#guide-2" class="card-link">Read Full Guide <i class="fa-solid fa-chevron-right"></i></a>
-      </div>
-    </article>
+            gamesData.forEach((game, index) => {
+                const card = document.createElement('div');
+                card.className = 'game-card';
+                card.onclick = () => openDetailByIndex(index);
 
-    <!-- Card 3 -->
-    <article class="card" id="guide-3">
-      <div class="card-media">
-        <span class="tag">Players &amp; Squad</span>
-        <img src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=600&q=80" alt="Squad Building">
-      </div>
-      <div class="card-body">
-        <h3>Top 10 Budget Strikers &amp; Midfielders Under 5M</h3>
-        <p>Complete rating tier list for hidden gems and budget beasts that outshine expensive icons in Division Rivals.</p>
-        <a href="#guide-3" class="card-link">Read Full Guide <i class="fa-solid fa-chevron-right"></i></a>
-      </div>
-    </article>
+                card.innerHTML = `
+                    <div class="game-info">
+                        <div class="game-thumb-container">
+                            <img class="game-thumb" src="${game.img}" onerror="this.onerror=null; this.src='${game.fallback}';" alt="${game.title}">
+                        </div>
+                        <div class="game-details">
+                            <h3>${game.title}</h3>
+                            <span class="tag">${game.tag}</span>
+                        </div>
+                    </div>
+                    <div class="game-rating">
+                        <i class="fa-solid fa-star"></i>
+                        <span>${game.rating}</span>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
 
-    <!-- Card 4 -->
-    <article class="card" id="guide-4">
-      <div class="card-media">
-        <span class="tag">Tactics</span>
-        <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=600&q=80" alt="H2H Formations">
-      </div>
-      <div class="card-body">
-        <h3>Unstoppable 4-3-3 Attack Custom Tactics &amp; Instructions</h3>
-        <p>Master the passing lanes and high-pressing meta in Head-to-Head ranked matches with this expert tactical breakdown.</p>
-        <a href="#guide-4" class="card-link">Read Full Guide <i class="fa-solid fa-chevron-right"></i></a>
-      </div>
-    </article>
+        function openDetailByIndex(index) {
+            const game = gamesData[index];
+            document.getElementById('d-title').innerText = game.title;
+            document.getElementById('d-publisher').innerText = game.publisher;
+            document.getElementById('d-rating').innerText = game.rating;
+            document.getElementById('d-size').innerText = game.size;
+            document.getElementById('d-downloads').innerText = game.downloads;
+            document.getElementById('d-age').innerText = game.age;
+            document.getElementById('d-about').innerText = game.about;
+            document.getElementById('d-tag').innerText = game.tag;
+            
+            const detailThumb = document.getElementById('d-thumb');
+            detailThumb.src = game.img;
+            detailThumb.onerror = function() { this.src = game.fallback; };
 
-    <!-- Card 5 -->
-    <article class="card" id="guide-5">
-      <div class="card-media">
-        <span class="tag">Flashback</span>
-        <img src="https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=600&q=80" alt="Flashback Icons">
-      </div>
-      <div class="card-body">
-        <h3>Flashback Icons Chapter Walkthrough &amp; Milestone Math</h3>
-        <p>Calculate exact token requirements and unlock prime legend cards without spending extra FP or Gems.</p>
-        <a href="#guide-5" class="card-link">Read Full Guide <i class="fa-solid fa-chevron-right"></i></a>
-      </div>
-    </article>
+            document.getElementById('d-btn-text').innerText = `Download (${game.size})`;
+            document.getElementById('d-download-link').href = TARGET_DOWNLOAD_URL;
 
-    <!-- Card 6 -->
-    <article class="card" id="guide-6">
-      <div class="card-media">
-        <span class="tag">Gameplay</span>
-        <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=600&q=80" alt="Skill Moves & Dribbling">
-      </div>
-      <div class="card-body">
-        <h3>Advanced Skill Moves: Heel-to-Heel &amp; Lane Change Meta</h3>
-        <p>Break defender ankle animations with precise joystick timing and effective skill combinations in open play.</p>
-        <a href="#guide-6" class="card-link">Read Full Guide <i class="fa-solid fa-chevron-right"></i></a>
-      </div>
-    </article>
+            document.getElementById('detail-view').style.display = 'flex';
+        }
 
-    <!-- Card 7 -->
-    <article class="card" id="guide-7">
-      <div class="card-media">
-        <span class="tag">Defense</span>
-        <img src="https://images.unsplash.com/photo-1560272564-c83b66b1ad12?auto=format&fit=crop&w=600&q=80" alt="Defensive Control">
-      </div>
-      <div class="card-body">
-        <h3>Defensive Mastery: Auto-Tackle vs Manual Jockeying</h3>
-        <p>Stop conceding counter-attack goals! Master 2nd defender call and timing sliding tackles against fast wingers.</p>
-        <a href="#guide-7" class="card-link">Read Full Guide <i class="fa-solid fa-chevron-right"></i></a>
-      </div>
-    </article>
+        function closeDetail() {
+            document.getElementById('detail-view').style.display = 'none';
+        }
 
-    <!-- Card 8 -->
-    <article class="card" id="guide-8">
-      <div class="card-media">
-        <span class="tag">Manager Mode</span>
-        <img src="https://images.unsplash.com/photo-1551958219-acbc608c6377?auto=format&fit=crop&w=600&q=80" alt="Manager Mode Setup">
-      </div>
-      <div class="card-body">
-        <h3>Manager Mode Auto-Grind: Reaching FC Champion Rank</h3>
-        <p>Optimal tactical sliders for offense, defense, and build-up play to effortlessly climb Manager Mode ranks overnight.</p>
-        <a href="#guide-8" class="card-link">Read Full Guide <i class="fa-solid fa-chevron-right"></i></a>
-      </div>
-    </article>
-
-    <!-- Card 9 -->
-    <article class="card" id="guide-9">
-      <div class="card-media">
-        <span class="tag">Training</span>
-        <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=600&q=80" alt="Player Training">
-      </div>
-      <div class="card-body">
-        <h3>Rank Up &amp; Skill Points Allocation Strategy Guide</h3>
-        <p>Which skill attributes to upgrade first for ST, CAM, and CB to maximize match performance and sprint speed.</p>
-        <a href="#guide-9" class="card-link">Read Full Guide <i class="fa-solid fa-chevron-right"></i></a>
-      </div>
-    </article>
-
-    <!-- Card 10 -->
-    <article class="card" id="guide-10">
-      <div class="card-media">
-        <span class="tag">Season 26 Events</span>
-        <img src="https://images.unsplash.com/photo-1511882150382-421056c89033?auto=format&fit=crop&w=600&q=80" alt="Weekly Checklist">
-      </div>
-      <div class="card-body">
-        <h3>Weekly Quests &amp; Star Pass Completion Roadmap</h3>
-        <p>Never miss a key reward! Use our daily checklist to earn maximum Star Pass XP and free event tickets efficiently.</p>
-        <a href="#guide-10" class="card-link">Read Full Guide <i class="fa-solid fa-chevron-right"></i></a>
-      </div>
-    </article>
-
-  </div>
-</section>
-
-<!-- Community Box -->
-<div class="community">
-  <div class="community-box">
-    <h2>Join the Clip X Discord &amp; Gaming Hub</h2>
-    <p>Get real-time market leak alerts, squad reviews, and challenge notifications directly from top competitive players.</p>
-    <a href="#top" class="btn-primary"><i class="fa-brands fa-discord"></i> Join Discord Community</a>
-  </div>
-</div>
-
-<!-- Contact Section -->
-<section class="contact-section" id="contact">
-  <div class="contact-box">
-    <div>
-      <h2 style="font-size: 28px; font-weight: 700; margin-bottom: 12px;">Get in <span>Touch</span></h2>
-      <p style="color: var(--text-dim); font-size: 14.5px; margin-bottom: 24px;">Have questions, strategy suggestions, or business inquiries? Send us a message!</p>
-      <div style="display: flex; flex-direction: column; gap: 14px; color: var(--text-dim); font-size: 14px;">
-        <div><i class="fa-solid fa-envelope" style="color:var(--accent); margin-right: 10px;"></i> support@clipx-fcmobile.com</div>
-        <div><i class="fa-solid fa-globe" style="color:var(--accent); margin-right: 10px;"></i> www.clipx-fcmobile.com</div>
-      </div>
-    </div>
-    <form class="contact-form" onsubmit="event.preventDefault(); alert('Thank you for reaching out!');">
-      <div class="form-group">
-        <input type="text" placeholder="Your Name" required>
-      </div>
-      <div class="form-group">
-        <input type="email" placeholder="Your Email" required>
-      </div>
-      <div class="form-group">
-        <textarea rows="4" placeholder="Your Message" required></textarea>
-      </div>
-      <button type="submit" class="btn-primary" style="justify-content: center; cursor: pointer; border: none;">Send Message</button>
-    </form>
-  </div>
-</section>
-
-<!-- Footer -->
-<footer>
-  <div class="footer-inner">
-    <div class="logo"><span class="mark"><i class="fa-solid fa-gamepad"></i></span>Clip<span class="x">X</span></div>
-    <div class="footer-links">
-      <a href="#top">Home</a>
-      <a href="#guides">Guides</a>
-      <a href="#guide-3">Players</a>
-      <a href="#guide-10">Events</a>
-      <a href="#contact">Contact</a>
-    </div>
-    <div class="copyright">&copy; 2026 Clip X Hub. All rights reserved. FC Mobile is a registered trademark of EA Sports.</div>
-  </div>
-</footer>
-
-<script>
-  // Mobile Navigation Toggle
-  document.addEventListener('DOMContentLoaded', () => {
-    const burgerBtn = document.getElementById('burgerBtn');
-    const navLinks = document.getElementById('navLinks');
-
-    if (burgerBtn && navLinks) {
-      burgerBtn.addEventListener('click', () => {
-        navLinks.classList.toggle('open');
-        const isOpen = navLinks.classList.contains('open');
-        burgerBtn.innerHTML = isOpen ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
-      });
-
-      // Close menu when clicking links
-      navLinks.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => {
-          navLinks.classList.remove('open');
-          burgerBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
-        });
-      });
-    }
-  });
-</script>
-
+        window.onload = renderGames;
+    </script>
 </body>
 </html>
 
