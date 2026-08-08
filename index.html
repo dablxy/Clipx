@@ -758,7 +758,7 @@
             return `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><rect width='120' height='120' rx='28' fill='${encodeURIComponent(bg)}'/><text x='60' y='60' font-family='sans-serif' font-size='42' text-anchor='middle'>${encodeURIComponent(iconEmoji)}</text><text x='60' y='102' font-family='sans-serif' font-size='9' font-weight='bold' fill='%23ffffff' text-anchor='middle'>${encodeURIComponent(title)}</text></svg>`;
         }
 
-        // Strictly the 7 games requested with Red & Black styled fallbacks
+        // Strictly the 7 games requested with Red & Black styled fallbacks + the newly added game
         const gamesData = [
             {
                 title: "Meccha Chameleon",
@@ -770,7 +770,7 @@
                 tag: "Adventure",
                 about: "A viral multiplayer hide-and-seek game. Paint your white body to blend into the environment and outsmart the Seekers, or hunt down hidden players as time runs out.",
                 img: "https://i.postimg.cc/4d1zn06N/mecha-chameleon-32kb.jpg",
-                fallback: getBackupSvg("CHAMELEON", "#991b1b", "🦎")
+                fallback: getBackupSvg("CHAMELEON", "#991b1b", "👾")
             },
             {
                 title: "Minecraft",
@@ -830,7 +830,7 @@
                 tag: "Action",
                 about: "Take advantage of the totally revamped battle system and prepare to dive into the most epic anime fights of ultimate ninja storm series!",
                 img: "https://i.postimg.cc/9QvSBDvW/naruto-32kb-(1).jpg",
-                fallback: getBackupSvg("NARUTO 4", "#991b1b", "⚡")
+                fallback: getBackupSvg("NARUTO 4", "#991b1b", "🥷")
             },
             {
                 title: "GTA 5 MOBILE",
@@ -843,6 +843,18 @@
                 about: "High-octane open world action across Los Santos and Blaine County, featuring epic heists and complete sandbox freedom.",
                 img: "https://i.postimg.cc/T17N51V3/orange-logo-under-60KB-(1).jpg",
                 fallback: getBackupSvg("GTA V", "#450a0a", "🚗")
+            },
+            {
+                title: "Downhill Domination",
+                publisher: "SONY",
+                rating: "4.7",
+                size: "1.2 GB",
+                downloads: "2M+",
+                age: "12+",
+                tag: "Racing",
+                about: "Experience extreme downhill mountain bike racing. Compete against riders in high-speed, intense courses with tricks, combat, and insane jumps.",
+                img: "https://i.ibb.co/hJd67zB6/image.png",
+                fallback: getBackupSvg("DOWNHILL", "#b91c1c", "🚲")
             }
         ];
 
@@ -912,3 +924,4 @@
     <script src="https://pl30698921.effectivecpmnetwork.com/84/62/f2/8462f2a31ddaa05149eb372876225fa8.js"></script>
 </body>
 </html>
+
