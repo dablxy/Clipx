@@ -624,7 +624,7 @@
                 <a href="#" class="see-all">See all</a>
             </div>
 
-            <!-- Container for the 7 requested games only -->
+            <!-- Container for games list -->
             <div class="games-list" id="games-container"></div>
 
             <!-- Banner 300x250 (Placed professionally in the middle of games list) -->
@@ -758,8 +758,20 @@
             return `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><rect width='120' height='120' rx='28' fill='${encodeURIComponent(bg)}'/><text x='60' y='60' font-family='sans-serif' font-size='42' text-anchor='middle'>${encodeURIComponent(iconEmoji)}</text><text x='60' y='102' font-family='sans-serif' font-size='9' font-weight='bold' fill='%23ffffff' text-anchor='middle'>${encodeURIComponent(title)}</text></svg>`;
         }
 
-        // Strictly the 7 games requested with Red & Black styled fallbacks + the newly added game
+        // Updated games list with GTA 6 MOBILE as the first item
         const gamesData = [
+            {
+                title: "GTA 6 MOBILE",
+                publisher: "ROCKSTAR GAMES",
+                rating: "5.0",
+                size: "3.8 GB",
+                downloads: "25M+",
+                age: "18+",
+                tag: "Action",
+                about: "Welcome to Vice City! Experience the next generation of open-world gaming with stunning graphics, complex criminal dynamic storylines, and ultimate freedom on mobile.",
+                img: "https://i.postimg.cc/y62v6VvR/522dd3938fb967cabd1cddb6b77d8ae3.jpg",
+                fallback: getBackupSvg("GTA VI", "#831843", "🏎️")
+            },
             {
                 title: "Meccha Chameleon",
                 publisher: "LEMORION",
@@ -862,7 +874,7 @@
             const container = document.getElementById('games-container');
             container.innerHTML = '';
 
-            // Set Banner Image
+            // Set Banner Image to the primary game (GTA 6 MOBILE)
             const heroEl = document.getElementById('hero-img-el');
             heroEl.src = gamesData[0].img;
             heroEl.onerror = function() { this.src = gamesData[0].fallback; };
